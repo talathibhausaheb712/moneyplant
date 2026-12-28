@@ -1,12 +1,12 @@
 {
- "name": "पैशाचं झाड (मनी प्लांट)",
- "short_name": "पैशाचं झाड",
+ "name": "Money Plant | पैशाचं झाड",
+ "short_name": "Money Plant",
  "lang": "mr",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#fff3cf",
- "theme_color": "#e6b233",
+ "background_color": "#12110d",
+ "theme_color": "#12110d",
  "icons": [
   {
    "src": "icon-192.png",
