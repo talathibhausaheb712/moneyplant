@@ -1,4 +1,4 @@
-const V="ga-4",F="pzf-1",C=["./","manifest.json","icon-192.png","paisa.webp","zad.webp"];
+const V="ga-5",F="pzf-1",C=["./","manifest.json","icon-192.png","paisa.webp"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(C.map(u=>new Request(u,{cache:"reload"})))))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("ga-")&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const q=e.request,u=new URL(q.url);if(q.method!=="GET")return;
