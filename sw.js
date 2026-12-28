@@ -1,9 +1,9 @@
-const V="ga-5",F="pzf-1",C=["./","manifest.json","icon-192.png","paisa.webp"];
+const V="ga-6",F="pzf-1",C=["./","manifest.json","icon-192.png","paisa.webp","chart.js"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(C.map(u=>new Request(u,{cache:"reload"})))))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("ga-")&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const q=e.request,u=new URL(q.url);if(q.method!=="GET")return;
  if(/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){e.respondWith(caches.open(F).then(c=>c.match(q).then(r=>r||fetch(q).then(n=>{if(n.ok)e.waitUntil(c.put(q,n.clone()));return n}))));return}
- if(u.origin===location.origin&&/\.(webp|png)$|\/manifest\.json$/.test(u.pathname)){e.respondWith(caches.open(V).then(c=>c.match(q)).then(r=>r||fetch(q)));return}
+ if(u.origin===location.origin&&/\.(webp|png)$|\/(manifest\.json|chart\.js)$/.test(u.pathname)){e.respondWith(caches.open(V).then(c=>c.match(q)).then(r=>r||fetch(q)));return}
  if(q.mode!=="navigate")return;
  e.respondWith(fetch(q).then(r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(V).then(h=>h.put("./",c)))}return r}).catch(()=>caches.match("./")))});
 /* सूचना : मजकूर सर्व्हरवरून घेतो */
